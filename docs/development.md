@@ -90,10 +90,12 @@ wins.
 - `aws-helper.sh` — AWS operations on the branch's stack, the same
   file in every AWS repo: function logs, log retention, `--delete-stack [--empty]`,
   `--list-resources`, `--xray on|off` and `--prune-layers`. This repo's own options are in
-  `lib/aws-helper-app.sh`: `--lambda-concurrency` (the
-  concurrency, invocation and error metrics of one function) and `--enable-bedrock-models` (the
-  Marketplace agreement, quota and access of each Claude model the catalog offers). `--help`
-  prints both headers.
+  `lib/aws-helper-app.sh`: `--costs [--since <age>]` (the
+  model spend of the chat calls `usage_metrics` records, by UTC day and by model, at the prices in
+  `llm_pricing`, then what the tenants were charged, the production stack's $0.05 fee per call
+  included), `--lambda-concurrency` (the concurrency, invocation and error metrics of one
+  function) and `--enable-bedrock-models` (the Marketplace agreement, quota and access of each
+  Claude model the catalog offers). `--help` prints both headers.
 - `test.sh` — the quality gate, above.
 - `tools/` — hands-on tools: `sql-helper.sh` (psql against the
   app database), `rag-maintenance.sh` (reconciles the RAG documents in S3 with their chunks in
